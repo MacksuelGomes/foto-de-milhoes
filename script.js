@@ -1,0 +1,1 @@
+console.log('Foto de Milhões — Ascensão Empreendedora');
