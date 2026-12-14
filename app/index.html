@@ -1,6 +1,84 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foto de Milhões — App</title><link rel="stylesheet" href="style.css"></head><body><header><p>Ascensão Empreendedora</p><h1>Foto de Milhões</h1><p>Desafio do dia, checklist e registro.</p></header><main>
-<section class="card"><h2 id="dayTitle"></h2><p id="challenge"></p><button id="doneBtn">Marcar desafio feito</button><p id="progress"></p><div class="bar"><span id="barFill"></span></div></section>
-<section class="card"><h2>Antes de clicar</h2><div id="checks"></div><button id="resetChecks">Limpar checklist</button></section>
-<section class="card"><h2>Registrar foto</h2><label>Tema <input id="tema" placeholder="Ex.: retrato na janela"></label><label>Nota 1–5 <input id="nota" type="number" min="1" max="5" value="4"></label><label>O que funcionou? <input id="obs" placeholder="Luz lateral, fundo limpo..."></label><button id="addBtn">Salvar registro</button><ul id="list"></ul></section>
-<section class="card"><h2>Presets iniciais</h2><p><strong>Retrato janela:</strong> exposição +0,3 · sombras +25 · vibração +10</p><p><strong>Produto limpo:</strong> brancos +20 · sombras +30 · nitidez +15</p><p class="mini">Ponto de partida, não receita. Sem promessa viral ou de renda.</p><button id="restart">Reiniciar tudo</button></section>
-</main><footer>© 2026 Ascensão Empreendedora</footer><script src="data.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto de Milhões — Guia prático</title><meta name="description" content="Guia passo a passo no celular: luz, fundo, produto, retrato, edição e postagem.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <p class="brand">Ascensão Empreendedora</p>
+  <h1>Foto de Milhões</h1>
+  <p class="sub">Guia prático com seu celular — aprenda fazendo, módulo por módulo.</p>
+  <div class="bar"><span id="barFill"></span></div><p id="progressText" class="progress"></p>
+  <nav id="tabs" aria-label="Seções do guia">
+    <button data-view="guia" class="active">Guia</button>
+    <button data-view="ferramentas">Ferramentas</button>
+    <button data-view="desafio">14 dias</button>
+    <button data-view="sessao">Sessão de fotos</button>
+  </nav>
+</header>
+<main>
+  <section id="view-guia">
+    <div class="intro">
+      <h2>Comece aqui</h2>
+      <p>Não é formulário: siga os módulos na ordem, faça o exercício de cada um com o celular na mão e marque como feito. Em cerca de 1 hora você monta sua primeira sessão completa.</p>
+      <p class="honest">Sem promessa de viralizar ou vender. Técnica honesta: luz, fundo, ângulo, edição leve e legenda clara — sem enganar quem compra.</p>
+    </div>
+    <div id="modules"></div>
+  </section>
+  <section id="view-ferramentas" hidden>
+    <h2>Ferramentas da sessão</h2>
+    <article class="tool">
+      <h3>1. Lista de fotos do seu produto</h3>
+      <p>Escolha o tipo e receba as 6 fotos que você precisa fazer, na ordem.</p>
+      <label>Tipo de produto <select id="shotType"></select></label>
+      <ol id="shotList" class="steps"></ol>
+      <button id="copyShots" class="ghost">Copiar lista</button>
+    </article>
+    <article class="tool">
+      <h3>2. Receita de edição de 3 minutos</h3>
+      <p>Aplique na ordem, no editor do próprio celular ou em app gratuito. Valores são ponto de partida: pare antes de ficar artificial.</p>
+      <label>Situação <select id="recipeType"></select></label>
+      <ol id="recipeList" class="steps"></ol>
+      <p id="recipeWarn" class="warn"></p>
+    </article>
+    <article class="tool">
+      <h3>3. Legenda pronta para copiar</h3>
+      <label>O que é o produto/serviço <input id="capProduto" placeholder="Ex.: bolo de cenoura com cobertura"></label>
+      <label>Benefício principal <input id="capBeneficio" placeholder="Ex.: feito hoje, massa fofinha"></label>
+      <label>Preço e como pedir <input id="capPreco" placeholder="Ex.: R$ 35 · peça no WhatsApp"></label>
+      <label>Modelo <select id="capModelo">
+        <option value="venda">Venda direta</option>
+        <option value="processo">Bastidor / processo</option>
+        <option value="antesdepois">Antes e depois</option>
+      </select></label>
+      <textarea id="capOut" rows="7" readonly></textarea>
+      <button id="copyCaption">Copiar legenda</button>
+    </article>
+    <article class="tool">
+      <h3>4. Sua foto está pronta para postar?</h3>
+      <p>Olhe a foto e dê nota honesta de 0 a 2 em cada item. O app aponta o que corrigir primeiro.</p>
+      <div id="rubric"></div>
+      <p id="rubricOut" class="result"></p>
+    </article>
+  </section>
+  <section id="view-desafio" hidden>
+    <h2>Desafio de 14 dias</h2>
+    <p>Um exercício por dia, 10–20 minutos. Cada dia treina uma habilidade do guia.</p>
+    <div id="days"></div>
+  </section>
+  <section id="view-sessao" hidden>
+    <h2>Checklist da sessão</h2>
+    <p>Use antes e durante cada sessão de fotos.</p>
+    <div id="checks"></div>
+    <button id="resetChecks" class="ghost">Limpar checklist</button>
+    <h2 class="mt">Registro do que funcionou</h2>
+    <p>Anote só depois de fotografar: o que você fez e o que repetir na próxima.</p>
+    <label>Foto / produto <input id="tema" placeholder="Ex.: bolo na janela, 16h"></label>
+    <label>O que funcionou <input id="obs" placeholder="Ex.: luz lateral + cartolina branca"></label>
+    <button id="addBtn">Salvar</button>
+    <ul id="list" class="records"></ul>
+    <button id="restart" class="ghost danger">Reiniciar progresso</button>
+  </section>
+</main>
+<footer>© 2026 Ascensão Empreendedora · Material educacional, sem promessa de viralização ou renda.</footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

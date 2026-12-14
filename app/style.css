@@ -1,1 +1,51 @@
-body{margin:0;font-family:Arial,sans-serif;background:#f7f3e6;color:#14213d}header{background:#0b1f3a;color:#fff;padding:28px 20px}header p:first-child{color:#c9a227;font-weight:bold;text-transform:uppercase;letter-spacing:.1em}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #0001}button{background:#0b1f3a;color:#fff;border:0;padding:13px 18px;border-radius:999px;font-weight:bold;margin:8px 0}input{display:block;width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px}input[type=checkbox]{display:inline;width:auto;margin:0 8px 0 0}.check{display:block;padding:10px 0}.bar{height:12px;background:#eee;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:#c9a227;width:0}footer{text-align:center;padding:20px}.mini{color:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fbfaf7;color:#14213d;line-height:1.55}
+header{background:#0b1f3a;color:#fff;padding:30px 20px 18px}
+.brand{color:#c9a227;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;margin:0;font-size:13px}
+h1{font-size:clamp(32px,8vw,48px);margin:6px 0 4px;line-height:1.05}
+.sub{opacity:.9;margin:0 0 16px;max-width:640px}
+.bar{height:10px;background:#ffffff2b;border-radius:99px;overflow:hidden;max-width:640px}
+.bar span{display:block;height:100%;background:#c9a227;width:0;transition:width .3s}
+.progress{font-size:14px;opacity:.9;margin:6px 0 14px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1px solid #ffffff66;padding:10px 16px;border-radius:999px;font-weight:bold;cursor:pointer}
+nav button.active{background:#c9a227;color:#0b1f3a;border-color:#c9a227}
+main{max-width:760px;margin:auto;padding:20px 18px 40px}
+h2{font-size:26px;color:#0b1f3a;margin:8px 0 10px}
+h2.mt{margin-top:36px}
+.intro{border-bottom:2px solid #c9a227;padding-bottom:16px;margin-bottom:8px}
+.honest{background:#f7f3e6;border-left:5px solid #c9a227;padding:12px 14px}
+details.module{border-bottom:1px solid #ddd;padding:6px 0}
+details.module summary{cursor:pointer;padding:14px 2px;font-size:19px;font-weight:bold;color:#0b1f3a;list-style:none}
+details.module summary::-webkit-details-marker{display:none}
+details.module summary .num{color:#c9a227}
+details.module summary .meta{display:block;font-size:14px;font-weight:normal;color:#5a6577;margin-top:2px}
+details.module summary .done-tag{color:#1d7a3a;font-size:14px}
+.goal{font-style:italic;color:#33415c}
+.steps{padding-left:22px}
+.steps li{margin:12px 0}
+.steps .tip{display:block;color:#5a6577;font-size:14px;margin-top:2px}
+.exercise{background:#0b1f3a;color:#fff;border-radius:12px;padding:16px;margin:16px 0}
+.exercise strong{color:#c9a227}
+.diagram{background:#fff;border:1px solid #e3ddcf;border-radius:12px;padding:14px;margin:14px 0;text-align:center}
+.diagram figcaption{font-size:14px;color:#5a6577;margin-top:8px}
+button{background:#0b1f3a;color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:bold;margin:10px 0;cursor:pointer;font-size:15px}
+button.ghost{background:transparent;color:#0b1f3a;border:1px solid #0b1f3a}
+button.danger{color:#a11;border-color:#a11}
+button.done-btn.is-done{background:#1d7a3a}
+.tool{border-bottom:1px solid #ddd;padding:22px 0}
+.tool h3{color:#0b1f3a;font-size:20px;margin:0 0 6px}
+label{display:block;margin:12px 0;font-weight:bold;font-size:14px}
+input,select,textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:#14213d}
+.warn{color:#8a5a00;background:#fdf3d8;padding:10px 12px;border-radius:10px}
+.result{background:#f7f3e6;border-left:5px solid #c9a227;padding:12px 14px;min-height:24px}
+.rubric-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.rubric-row span{flex:1}
+.rubric-row select{width:110px;margin:0}
+.day{border-bottom:1px solid #ddd;padding:14px 0}
+.day h3{margin:0 0 4px;color:#0b1f3a;font-size:18px}
+.day label{font-weight:normal}
+.check{display:block;padding:11px 0;border-bottom:1px solid #eee;font-weight:normal;font-size:16px}
+input[type=checkbox]{display:inline;width:20px;height:20px;margin:0 10px 0 0;vertical-align:-4px}
+.records li{margin:10px 0}
+footer{text-align:center;padding:24px;color:#5a6577;font-size:14px}
